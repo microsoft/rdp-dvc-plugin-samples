@@ -1,0 +1,23 @@
+{
+  "prerequisites": [
+    {
+      "name": "Visual Studio 2022 Build Tools (C++ workload)",
+      "wingetId": "Microsoft.VisualStudio.2022.BuildTools",
+      "verify": {
+        "paths": [
+          "${env:ProgramFiles(x86)}\\Microsoft Visual Studio\\Installer\\vswhere.exe"
+        ],
+        "command": "& \"${env:ProgramFiles(x86)}\\Microsoft Visual Studio\\Installer\\vswhere.exe\" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 Microsoft.VisualStudio.Component.Vcpkg -property installationPath",
+        "commandPattern": "."
+      },
+      "components": [
+        "Microsoft.VisualStudio.Workload.VCTools",
+        "Microsoft.VisualStudio.Component.VC.Tools.x86.x64",
+        "Microsoft.VisualStudio.Component.VC.Tools.ARM64",
+        "Microsoft.VisualStudio.Component.VC.Llvm.Clang",
+        "Microsoft.VisualStudio.Component.Vcpkg"
+      ],
+      "manualInstall": "Install Visual Studio 2022 Build Tools with C++ workload, ARM64 tools, ClangCL, and vcpkg"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+<Project>
+  <Import Project="$(VcpkgRoot)\scripts\buildsystems\msbuild\vcpkg.targets"
+          Condition="Exists('$(VcpkgRoot)\scripts\buildsystems\msbuild\vcpkg.targets')" />
+
+  <Target Name="_VcpkgTargetsProbe" BeforeTargets="PrepareForBuild"
+          Condition="'$(VcpkgRoot)'=='' Or !Exists('$(VcpkgRoot)\scripts\buildsystems\msbuild\vcpkg.targets')">
+    <Error Text="vcpkg.targets not found. Set VcpkgRoot or install VS vcpkg component." />
+  </Target>
+
+  <!-- ===================================================================== -->
+  <!-- VCPKG RESTORE TARGET                                                    -->
+  <!-- Runs vcpkg install to restore manifest dependencies before build.      -->
+  <!-- Uses marker file to avoid re-running on every build.                   -->
+  <!-- ===================================================================== -->
+  <ItemGroup>
+    <_VcpkgManifestFiles Include="$(VcpkgManifestRoot)vcpkg.json" />
+    <_VcpkgManifestFiles Include="$(VcpkgManifestRoot)vcpkg-configuration.json" Condition="Exists('$(VcpkgManifestRoot)vcpkg-configuration.json')" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <_VcpkgExe>$(VcpkgRoot)\vcpkg.exe</_VcpkgExe>
+    <!-- Marker varies by target triplet AND host triplet to ensure re-restore when either changes -->
+    <_VcpkgRestoreMarker>$(VcpkgInstalledDir)\$(VcpkgTriplet)\$(VcpkgHostTriplet).restore-marker</_VcpkgRestoreMarker>
+  </PropertyGroup>
+
+  <Target Name="VcpkgRestorePackages"
+          BeforeTargets="PrepareForBuild;CustomBuild"
+          Inputs="@(_VcpkgManifestFiles)"
+          Outputs="$(_VcpkgRestoreMarker)"
+          Condition="Exists('$(_VcpkgExe)')">
+
+    <MakeDir Directories="$(VcpkgInstalledDir)" Condition="!Exists('$(VcpkgInstalledDir)')" />
+
+    <Message Importance="high" Text="vcpkg install: triplet=$(VcpkgTriplet) host=$(VcpkgHostTriplet) install-root=$(VcpkgInstalledDir)" />
+
+    <!-- Restore target deps from manifest (host-triplet option also installs host tools like protoc) -->
+    <Exec Command="&quot;$(_VcpkgExe)&quot; install --x-wait-for-lock --host-triplet=$(VcpkgHostTriplet) --triplet $(VcpkgTriplet) --x-manifest-root=&quot;$(VcpkgManifestRoot)&quot; --x-install-root=&quot;$(VcpkgInstalledDir)&quot;" />
+
+    <MakeDir Directories="$(VcpkgInstalledDir)\$(VcpkgTriplet)" />
+    <Touch Files="$(_VcpkgRestoreMarker)" AlwaysCreate="true" />
+  </Target>
+
+    <!-- ===================================================================== -->
+    <!-- RUNTIME LIBRARY CONFIGURATION                                          -->
+    <!-- Static link uses static CRT (/MT, /MTd)                                -->
+    <!-- Dynamic link uses dynamic CRT (/MD, /MDd)                              -->
+    <!-- ===================================================================== -->
+
+    <ItemDefinitionGroup Condition="'$(ProtobufLink)'=='static' And '$(Configuration)'=='Debug'">
+        <ClCompile>
+            <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+        </ClCompile>
+    </ItemDefinitionGroup>
+
+    <ItemDefinitionGroup Condition="'$(ProtobufLink)'=='static' And '$(Configuration)'!='Debug'">
+        <ClCompile>
+            <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+        </ClCompile>
+    </ItemDefinitionGroup>
+
+    <ItemDefinitionGroup Condition="'$(ProtobufLink)'=='dynamic' And '$(Configuration)'=='Debug'">
+        <ClCompile>
+            <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+        </ClCompile>
+    </ItemDefinitionGroup>
+
+    <ItemDefinitionGroup Condition="'$(ProtobufLink)'=='dynamic' And '$(Configuration)'!='Debug'">
+        <ClCompile>
+            <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+        </ClCompile>
+    </ItemDefinitionGroup>
+
+    <!-- ===================================================================== -->
+    <!-- VCPKG AUTO-LINKING                                                     -->
+    <!-- vcpkg.props/targets handle AdditionalDependencies automatically via    -->
+    <!-- VcpkgAutoLink. No need to manually list protobuf/abseil libs.          -->
+    <!-- ===================================================================== -->
+
+</Project>

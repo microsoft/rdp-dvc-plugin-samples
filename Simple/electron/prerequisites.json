@@ -1,0 +1,43 @@
+{
+  "prerequisites": [
+    {
+      "name": "Node.js LTS",
+      "wingetId": "OpenJS.NodeJS.LTS",
+      "wingetIdFallback": "OpenJS.NodeJS",
+      "verify": {
+        "command": "node --version",
+        "commandPattern": "^v\\d+\\.\\d+\\.\\d+$"
+      },
+      "manualInstall": "https://nodejs.org/ or: winget install OpenJS.NodeJS.LTS"
+    },
+    {
+      "name": "Visual Studio Build Tools 2022 (C++ with ClangCL)",
+      "wingetId": "Microsoft.VisualStudio.2022.BuildTools",
+      "verify": {
+        "paths": [
+          "${env:ProgramFiles(x86)}\\Microsoft Visual Studio\\Installer\\vswhere.exe"
+        ],
+        "command": "& \"${env:ProgramFiles(x86)}\\Microsoft Visual Studio\\Installer\\vswhere.exe\" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 Microsoft.VisualStudio.Component.VC.Llvm.Clang -property installationPath",
+        "commandPattern": "."
+      },
+      "components": [
+        "Microsoft.VisualStudio.Workload.VCTools",
+        "Microsoft.VisualStudio.Component.VC.Tools.x86.x64",
+        "Microsoft.VisualStudio.Component.VC.Tools.ARM64",
+        "Microsoft.VisualStudio.Component.VC.Llvm.Clang",
+        "Microsoft.VisualStudio.Component.Vcpkg"
+      ],
+      "manualInstall": "Install Visual Studio 2022 Build Tools with C++ workload, ARM64 tools, ClangCL, and vcpkg"
+    },
+    {
+      "name": "Python 3.14+",
+      "wingetId": "Python.Python.3.14",
+      "verify": {
+        "command": "python --version",
+        "commandPattern": "Python (3\\.(1[4-9]|[2-9]\\d)|[4-9]\\.)",
+        "minVersion": "3.14"
+      },
+      "manualInstall": "https://www.python.org/downloads/ or: winget install Python.Python.3.14"
+    }
+  ]
+}

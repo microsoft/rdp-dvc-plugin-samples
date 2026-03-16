@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Executable application -->
+    <OutputType>Exe</OutputType>
+    
+    <!-- Target .NET 8.0 -->
+    <TargetFramework>net8.0</TargetFramework>
+    
+    <!-- Custom executable name -->
+    <AssemblyName>rdp-simple-plugin-server-csharp</AssemblyName>
+    
+    <!-- Disable implicit usings for explicit control -->
+    <ImplicitUsings>disable</ImplicitUsings>
+    
+    <!-- Enable nullable reference types -->
+    <Nullable>enable</Nullable>
+    
+    <!-- Support multiple platforms -->
+    <Platforms>x86;x64;ARM64</Platforms>
+    
+    <!-- Allow unsafe code for native interop -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    
+    <!-- Keep runtime marshalling enabled for P/Invoke -->
+    <DisableRuntimeMarshalling>false</DisableRuntimeMarshalling>
+    
+    <!-- C# 10 for file-scoped namespaces -->
+    <LangVersion>10.0</LangVersion>
+  </PropertyGroup>
+
+  <!-- Project Dependencies -->
+  <ItemGroup>
+    <!-- Reference to simple protocol (no protobuf) -->
+    <ProjectReference Include="..\rdp-simple-plugin-protocol\rdp-simple-plugin-protocol.csproj" />
+  </ItemGroup>
+
+</Project>

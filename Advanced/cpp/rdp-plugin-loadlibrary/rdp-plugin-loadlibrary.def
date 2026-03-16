@@ -1,0 +1,6 @@
+LIBRARY "rdp-plugin-loadlibrary-cpp"
+
+EXPORTS
+    VirtualChannelGetInstance
+    DllRegisterServer PRIVATE
+    DllUnregisterServer PRIVATE

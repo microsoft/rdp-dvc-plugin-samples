@@ -1,0 +1,7 @@
+go 1.21
+
+use (
+	./rdp-simple-plugin-client
+	./rdp-simple-plugin-protocol
+	./rdp-simple-plugin-server
+)

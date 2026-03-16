@@ -1,0 +1,48 @@
+<Project>
+  <PropertyGroup>
+    <!-- Enable vcpkg manifest mode - vcpkg.props/targets need this to set up include/lib paths -->
+    <VcpkgEnableManifest>true</VcpkgEnableManifest>
+    <!-- VcpkgManifestRoot tells vcpkg where vcpkg.json lives (no trailing backslash) -->
+    <VcpkgManifestRoot>$([MSBuild]::EnsureTrailingSlash('$(MSBuildThisFileDirectory)').TrimEnd('\'))</VcpkgManifestRoot>
+
+    <ProtobufLink Condition="'$(ProtobufLink)'==''">static</ProtobufLink>
+
+    <_PlatformArch Condition="'$(Platform)'=='ARM64'">arm64</_PlatformArch>
+    <_PlatformArch Condition="'$(Platform)'=='arm64'">arm64</_PlatformArch>
+    <_PlatformArch Condition="'$(Platform)'=='x64'">x64</_PlatformArch>
+    <_PlatformArch Condition="'$(Platform)'=='Win32'">x86</_PlatformArch>
+    <_PlatformArch Condition="'$(_PlatformArch)'==''">x64</_PlatformArch>
+
+    <VcpkgTriplet Condition="'$(ProtobufLink)'=='static'">$(_PlatformArch)-windows-static</VcpkgTriplet>
+    <VcpkgTriplet Condition="'$(ProtobufLink)'=='dynamic'">$(_PlatformArch)-windows</VcpkgTriplet>
+
+    <!-- Host triplet for tools (protoc, etc.) - must match the HOST machine, not the target.
+         MSBuild/protoc runs on the host (typically x64), even when cross-compiling for ARM64.
+         Detect host arch via PROCESSOR_ARCHITECTURE env var. -->
+    <_HostArch Condition="'$(PROCESSOR_ARCHITECTURE)'=='AMD64'">x64</_HostArch>
+    <_HostArch Condition="'$(PROCESSOR_ARCHITECTURE)'=='ARM64'">arm64</_HostArch>
+    <_HostArch Condition="'$(_HostArch)'==''">x64</_HostArch>
+    <VcpkgHostTriplet Condition="'$(VcpkgHostTriplet)'==''">$(_HostArch)-windows</VcpkgHostTriplet>
+
+    <!-- Put installed artifacts under the repo to make paths deterministic (no trailing backslash) -->
+    <VcpkgInstalledDir Condition="'$(VcpkgInstalledDir)'==''">$(MSBuildThisFileDirectory)vcpkg_installed</VcpkgInstalledDir>
+  </PropertyGroup>
+
+  <!-- Resolve VcpkgRoot: prefer explicit setting, then VCPKG_ROOT env var, then VCInstallDir -->
+  <PropertyGroup>
+    <!-- 1. Explicit /p:VcpkgRoot=... takes precedence (already set) -->
+    <!-- 2. VCPKG_ROOT environment variable -->
+    <VcpkgRoot Condition="'$(VcpkgRoot)'=='' and '$(VCPKG_ROOT)'!=''">$(VCPKG_ROOT)</VcpkgRoot>
+    <!-- 3. VCInstallDir (set in VS Developer Command Prompt) -->
+    <VcpkgRoot Condition="'$(VcpkgRoot)'=='' and '$(VCInstallDir)'!='' and Exists('$(VCInstallDir)vcpkg\scripts\buildsystems\msbuild\vcpkg.props')">$(VCInstallDir)vcpkg</VcpkgRoot>
+  </PropertyGroup>
+
+  <!-- Import vcpkg.props early to inject include/lib paths and vcpkg properties -->
+  <Import Project="$(VcpkgRoot)\scripts\buildsystems\msbuild\vcpkg.props"
+          Condition="Exists('$(VcpkgRoot)\scripts\buildsystems\msbuild\vcpkg.props')" />
+
+  <Target Name="_VcpkgPropsProbe" BeforeTargets="PrepareForBuild"
+          Condition="'$(VcpkgRoot)'=='' Or !Exists('$(VcpkgRoot)\scripts\buildsystems\msbuild\vcpkg.props')">
+    <Error Text="VcpkgRoot not resolved or vcpkg.props missing. Options: (1) Set VCPKG_ROOT env var, (2) Run from VS Developer Command Prompt, (3) Pass /p:VcpkgRoot=..." />
+  </Target>
+</Project>

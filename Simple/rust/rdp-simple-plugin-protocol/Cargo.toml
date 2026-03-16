@@ -1,0 +1,7 @@
+[package]
+name = "rdp-simple-plugin-protocol"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+byteorder.workspace = true

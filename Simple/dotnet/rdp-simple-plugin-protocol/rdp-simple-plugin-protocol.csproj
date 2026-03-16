@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Target .NET 8.0 -->
+    <TargetFramework>net8.0</TargetFramework>
+    
+    <!-- Support multiple platforms -->
+    <Platforms>x86;x64;ARM64</Platforms>
+    
+    <!-- Assembly name -->
+    <AssemblyName>rdp-simple-plugin-protocol-csharp</AssemblyName>
+    
+    <!-- Enable nullable reference types -->
+    <Nullable>enable</Nullable>
+    
+    <!-- Implicit global usings -->
+    <ImplicitUsings>enable</ImplicitUsings>
+    
+    <!-- Allow unsafe for Span-based APIs -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <!-- No protobuf dependencies - uses simple binary format -->
+
+</Project>

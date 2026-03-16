@@ -1,0 +1,56 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 18
+VisualStudioVersion = 18.2.11408.102 d18.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "rdp-simple-plugin-protocol", "rdp-simple-plugin-protocol\rdp-simple-plugin-protocol.vcxproj", "{903A7F82-E55A-431A-A598-AB04F2B80851}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "rdp-simple-plugin-server", "rdp-simple-plugin-server\rdp-simple-plugin-server.vcxproj", "{1E919D1E-0A3B-4070-AC0A-D2E2D712F4A0}"
+	ProjectSection(ProjectDependencies) = postProject
+		{903A7F82-E55A-431A-A598-AB04F2B80851} = {903A7F82-E55A-431A-A598-AB04F2B80851}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "rdp-simple-plugin-client", "rdp-simple-plugin-client\rdp-simple-plugin-client.vcxproj", "{D1EC2C8E-C1FD-4232-B885-2B2FFAC64718}"
+	ProjectSection(ProjectDependencies) = postProject
+		{903A7F82-E55A-431A-A598-AB04F2B80851} = {903A7F82-E55A-431A-A598-AB04F2B80851}
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|ARM64 = Debug|ARM64
+		Debug|x64 = Debug|x64
+		Release|ARM64 = Release|ARM64
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{903A7F82-E55A-431A-A598-AB04F2B80851}.Debug|ARM64.ActiveCfg = Debug|ARM64
+		{903A7F82-E55A-431A-A598-AB04F2B80851}.Debug|ARM64.Build.0 = Debug|ARM64
+		{903A7F82-E55A-431A-A598-AB04F2B80851}.Debug|x64.ActiveCfg = Debug|x64
+		{903A7F82-E55A-431A-A598-AB04F2B80851}.Debug|x64.Build.0 = Debug|x64
+		{903A7F82-E55A-431A-A598-AB04F2B80851}.Release|ARM64.ActiveCfg = Release|ARM64
+		{903A7F82-E55A-431A-A598-AB04F2B80851}.Release|ARM64.Build.0 = Release|ARM64
+		{903A7F82-E55A-431A-A598-AB04F2B80851}.Release|x64.ActiveCfg = Release|x64
+		{903A7F82-E55A-431A-A598-AB04F2B80851}.Release|x64.Build.0 = Release|x64
+		{1E919D1E-0A3B-4070-AC0A-D2E2D712F4A0}.Debug|ARM64.ActiveCfg = Debug|ARM64
+		{1E919D1E-0A3B-4070-AC0A-D2E2D712F4A0}.Debug|ARM64.Build.0 = Debug|ARM64
+		{1E919D1E-0A3B-4070-AC0A-D2E2D712F4A0}.Debug|x64.ActiveCfg = Debug|x64
+		{1E919D1E-0A3B-4070-AC0A-D2E2D712F4A0}.Debug|x64.Build.0 = Debug|x64
+		{1E919D1E-0A3B-4070-AC0A-D2E2D712F4A0}.Release|ARM64.ActiveCfg = Release|ARM64
+		{1E919D1E-0A3B-4070-AC0A-D2E2D712F4A0}.Release|ARM64.Build.0 = Release|ARM64
+		{1E919D1E-0A3B-4070-AC0A-D2E2D712F4A0}.Release|x64.ActiveCfg = Release|x64
+		{1E919D1E-0A3B-4070-AC0A-D2E2D712F4A0}.Release|x64.Build.0 = Release|x64
+		{D1EC2C8E-C1FD-4232-B885-2B2FFAC64718}.Debug|ARM64.ActiveCfg = Debug|ARM64
+		{D1EC2C8E-C1FD-4232-B885-2B2FFAC64718}.Debug|ARM64.Build.0 = Debug|ARM64
+		{D1EC2C8E-C1FD-4232-B885-2B2FFAC64718}.Debug|x64.ActiveCfg = Debug|x64
+		{D1EC2C8E-C1FD-4232-B885-2B2FFAC64718}.Debug|x64.Build.0 = Debug|x64
+		{D1EC2C8E-C1FD-4232-B885-2B2FFAC64718}.Release|ARM64.ActiveCfg = Release|ARM64
+		{D1EC2C8E-C1FD-4232-B885-2B2FFAC64718}.Release|ARM64.Build.0 = Release|ARM64
+		{D1EC2C8E-C1FD-4232-B885-2B2FFAC64718}.Release|x64.ActiveCfg = Release|x64
+		{D1EC2C8E-C1FD-4232-B885-2B2FFAC64718}.Release|x64.Build.0 = Release|x64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {2B3C4D5E-6F7A-4B8C-9D0E-1F2A3B4C5D6E}
+	EndGlobalSection
+EndGlobal

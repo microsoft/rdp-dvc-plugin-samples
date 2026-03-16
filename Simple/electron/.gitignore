@@ -1,0 +1,52 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+build/
+out/
+.webpack/
+bin/
+dist/
+
+# Native addon build
+Release/
+Debug/
+*.node
+*.obj
+*.lib
+*.pdb
+*.ilk
+*.exp
+
+# Electron Forge
+out/
+
+# IDE
+.vscode/
+*.swp
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# npm/yarn
+npm-debug.log*
+yarn-error.log*
+package-lock.json
+
+# TypeScript
+*.tsbuildinfo
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# Temporary files
+*.tmp
+*.temp
+.cache/
+
+# Logs
+*.log
+logs/

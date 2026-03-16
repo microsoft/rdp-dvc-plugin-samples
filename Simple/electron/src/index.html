@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' ws://localhost:* ws://0.0.0.0:*">
+  <title>RDP DVC Plugin - Electron Sample</title>
+</head>
+<body>
+  <div class="container">
+    <h1>RDP Dynamic Virtual Channel Plugin</h1>
+    
+    <div class="panels">
+      <!-- Server Panel -->
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">🖥️ Server (RDP Host)</span>
+          <span id="server-status" class="status stopped">Stopped</span>
+        </div>
+        <div class="panel-controls">
+          <button id="server-start" class="btn-primary">▶ Start</button>
+          <button id="server-stop" class="btn-danger" disabled>■ Stop</button>
+          <select id="server-mode">
+            <option value="wts">WTS API Mode</option>
+            <option value="filehandle">File Handle Mode</option>
+          </select>
+        </div>
+        <div id="server-log" class="log-container"></div>
+      </div>
+
+      <!-- Client Panel -->
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">💻 Client (RDP Client Plugin)</span>
+          <span id="client-status" class="status stopped">Stopped</span>
+        </div>
+        <div class="panel-controls">
+          <button id="client-start" class="btn-primary">▶ Start</button>
+          <button id="client-stop" class="btn-danger" disabled>■ Stop</button>
+          <button id="client-register" class="btn-secondary">Register</button>
+          <button id="client-unregister" class="btn-secondary">🗑️ Unregister</button>
+        </div>
+        <div id="client-log" class="log-container"></div>
+      </div>
+    </div>
+
+    <div class="footer">
+      RDP DVC Plugin Sample | Channel: <code>dvc::sample::simpleplugin</code> | 
+      Protocol: 5120-byte payload ping/echo with PDU fragmentation
+    </div>
+  </div>
+</body>
+</html>

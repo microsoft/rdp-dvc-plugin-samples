@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+
+  <PropertyGroup Label="UserMacros">
+    <!-- Prefer host triplet for tools like protoc -->
+    <ProtocExe Condition="'$(VcpkgInstalledDir)'!='' and '$(VcpkgHostTriplet)'!=''">$(VcpkgInstalledDir)\$(VcpkgHostTriplet)\tools\protobuf\protoc.exe</ProtocExe>
+
+    <!-- Fallback (sometimes host triplet not set): try target triplet -->
+    <ProtocExe Condition="'$(ProtocExe)'=='' and '$(VcpkgInstalledDir)'!=''">$(VcpkgInstalledDir)\$(VcpkgTriplet)\tools\protobuf\protoc.exe</ProtocExe>
+  </PropertyGroup>
+
+  <!-- Hard fail with a useful message instead of cmd.exe "not recognized" -->
+  <!-- DependsOnTargets ensures vcpkg restore runs first to install protoc -->
+  <Target Name="VerifyProtoc" BeforeTargets="CustomBuild" DependsOnTargets="VcpkgRestorePackages">
+    <Message Importance="high" Text="VcpkgInstalledDir=$(VcpkgInstalledDir)" />
+    <Message Importance="high" Text="VcpkgTriplet=$(VcpkgTriplet) VcpkgHostTriplet=$(VcpkgHostTriplet)" />
+    <Message Importance="high" Text="ProtocExe=$(ProtocExe)" />
+    <Error Condition="'$(ProtocExe)'=='' or !Exists('$(ProtocExe)')"
+           Text="protoc.exe not found at '$(ProtocExe)'. vcpkg restore did not run or host triplet is wrong. Ensure VcpkgRestorePackages runs and VcpkgHostTriplet matches the build machine." />
+  </Target>
+
+</Project>

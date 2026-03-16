@@ -1,0 +1,23 @@
+# Files to exclude from npm publish
+# (Silences npm gitignore-fallback warning)
+
+# Source files (native addons are built locally)
+native/
+
+# Build artifacts
+build/
+out/
+.webpack/
+
+# Development files
+*.log
+*.md
+!README.md
+.git/
+.gitignore
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+Thumbs.db

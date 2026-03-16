@@ -1,0 +1,34 @@
+{
+  "prerequisites": [
+    {
+      "name": ".NET Framework 4.8.1 Developer Pack",
+      "wingetId": "none",
+      "verify": {
+        "paths": [
+          "${env:ProgramFiles(x86)}\\Reference Assemblies\\Microsoft\\Framework\\.NETFramework\\v4.8.1"
+        ]
+      },
+      "manualInstall": "Download from: https://aka.ms/net481devpack or install via Visual Studio Installer: .NET Framework 4.8.1 targeting pack"
+    },
+    {
+      "name": "Visual Studio Build Tools (or Visual Studio)",
+      "wingetId": "Microsoft.VisualStudio.2022.BuildTools",
+      "wingetArgs": [
+        "--override",
+        "--add Microsoft.VisualStudio.Workload.ManagedDesktopBuildTools --add Microsoft.Net.Component.4.8.1.TargetingPack --includeRecommended --quiet --wait"
+      ],
+      "verify": {
+        "paths": [
+          "${env:ProgramFiles(x86)}\\Microsoft Visual Studio\\Installer\\vswhere.exe"
+        ],
+        "command": "& \"${env:ProgramFiles(x86)}\\Microsoft Visual Studio\\Installer\\vswhere.exe\" -latest -products * -requires Microsoft.Component.MSBuild -property installationPath",
+        "commandPattern": "."
+      },
+      "components": [
+        "Microsoft.VisualStudio.Workload.ManagedDesktopBuildTools",
+        "Microsoft.Net.Component.4.8.1.TargetingPack"
+      ],
+      "manualInstall": "Install Visual Studio 2022 with .NET desktop development workload and .NET Framework 4.8.1 targeting pack, or: winget install Microsoft.VisualStudio.2022.BuildTools"
+    }
+  ]
+}

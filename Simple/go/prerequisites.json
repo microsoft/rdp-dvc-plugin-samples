@@ -1,0 +1,13 @@
+{
+  "prerequisites": [
+    {
+      "name": "Go",
+      "wingetId": "GoLang.Go",
+      "verify": {
+        "command": "go version",
+        "commandPattern": "go version go\\d+\\.\\d+"
+      },
+      "manualInstall": "https://go.dev/dl/ or: winget install GoLang.Go"
+    }
+  ]
+}

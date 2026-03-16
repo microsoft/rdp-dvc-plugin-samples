@@ -1,0 +1,13 @@
+{
+  "prerequisites": [
+    {
+      "name": ".NET 8.0 SDK (or later)",
+      "wingetId": "Microsoft.DotNet.SDK.8",
+      "verify": {
+        "command": "dotnet --version",
+        "commandPattern": "^[8-9]\\.|^[1-9]\\d+\\."
+      },
+      "manualInstall": "https://dotnet.microsoft.com/download/dotnet/8.0 or: winget install Microsoft.DotNet.SDK.8"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+IWTSPlugin
+IWTSVirtualChannelManager
+IWTSVirtualChannel
+IWTSListener
+IWTSListenerCallback
+IWTSVirtualChannelCallback
+IWTSPluginServiceProvider
+
+IWTSBitmapRendererCallback
+IWTSBitmapRenderer
+IWTSBitmapRenderService
+RDCLIENT_BITMAP_RENDER_SERVICE
+
+RECT

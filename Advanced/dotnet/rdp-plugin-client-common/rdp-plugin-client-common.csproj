@@ -1,0 +1,116 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    MSBuild properties reference (SDK-style projects):
+    https://learn.microsoft.com/en-us/dotnet/core/project-sdk/msbuild-props
+  
+
+    Common MSBuild properties (OutputPath/IntermediateOutputPath/Base*):
+    https://learn.microsoft.com/en-us/visualstudio/msbuild/common-msbuild-project-properties
+    
+  -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <!--
+      Platform list for VS + MSBuild (/p:Platform=...).
+      This matches your needs (x86/x64/ARM64) for RDC plugin scenarios.
+    -->
+    <Platforms>x86;x64;ARM64</Platforms>
+    <AssemblyName>rdp-plugin-client-common-csharp</AssemblyName>
+    <!--
+      COM hosting:
+      - EnableComHosting=true tells .NET SDK to produce a *.comhost.dll for exposing managed types to
+    COM.
+      - You are building a plugin that is COM-activated by the RDP client via your own export/loader
+    pattern,
+        so you usually *do not* want .comhost generation here.
+      Docs:
+      https://learn.microsoft.com/en-us/dotnet/core/native-interop/expose-components-to-com
+    
+    -->
+    <EnableComHosting>false</EnableComHosting>
+
+    <!--
+      Runtime marshalling:
+      DisableRuntimeMarshalling=true is an optimization/hardening knob:
+      it disables most built-in marshalling, pushing you toward source-generated/manual marshalling.
+      Here you keep it false (enabled) which is the safe/default choice for COM and many interop calls.
+      Docs:
+      - Property reference entry (repo source):
+      - Behavior details:
+    https://learn.microsoft.com/en-us/dotnet/standard/native-interop/disabled-marshalling
+    
+    -->
+    <DisableRuntimeMarshalling>false</DisableRuntimeMarshalling>
+
+    <!-- Needed for pointer/Span-heavy interop utilities and some Win32 patterns -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+
+    <!--
+      CsWin32 (C#/Win32) source generator switches.
+      Project overview:
+      https://github.com/microsoft/CsWin32 
+      NuGet package page:
+      https://www.nuget.org/packages/Microsoft.Windows.CsWin32
+    -->
+    <CsWin32Enabled>true</CsWin32Enabled>
+
+    <!--
+      Where generated C# goes. Default is under obj/ already; you’re just choosing a subfolder.
+      Keeping it under IntermediateOutputPath is good because:
+      - it’s per-config/per-platform
+      - it won’t pollute source control
+    -->
+    <CsWin32OutputPath>$(IntermediateOutputPath)Generated\</CsWin32OutputPath>
+
+    <!--
+      Generate only what you list in NativeMethods.txt instead of “everything”.
+      This keeps compilation time and IntelliSense noise down.
+    -->
+    <CsWin32GenerateAll>false</CsWin32GenerateAll>
+
+    <!--
+      COM projection style:
+      CsWin32 can generate “managed COM interfaces” (ComWrappers-friendly shapes),
+      but for classic COM interop patterns (ComImport/IUnknown vtables) it’s common to keep this false.
+    -->
+    <CsWin32UseManagedComInterfaces>false</CsWin32UseManagedComInterfaces>
+
+
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\rdp-plugin-protocol\rdp-plugin-protocol.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- CsWin32 generator lives in this package; PrivateAssets keeps it build-only -->
+    <PackageReference Include="Microsoft.Windows.CsWin32" Version="0.3.264">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+
+    <!--      Microsoft.Extensions.Logging.Abstractions provides ILogger interface for structured
+    logging.
+      Docs: https://learn.microsoft.com/en-us/dotnet/core/extensions/logging
+    -->
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="8.0.0" />
+
+    <!--      System.Drawing.Common is Windows-only.
+      If this project is strictly plugin/client-side Windows, that’s fine.
+      Docs: https://learn.microsoft.com/en-us/dotnet/api/system.drawing?view=windowsdesktop-7.0
+    -->
+    <PackageReference Include="System.Drawing.Common" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!--
+      CsWin32 reads method/type lists from AdditionalFiles (source generator input).
+      NativeMethods.txt is the “allowlist” of Win32 APIs to project.
+    -->
+    <AdditionalFiles Include="NativeMethods.txt" />
+  </ItemGroup>
+
+
+</Project>

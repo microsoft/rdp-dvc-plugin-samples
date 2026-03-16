@@ -1,0 +1,6 @@
+# Cargo configuration for Simple Rust workspace
+# Output files go to bin/ and obj/ folders at the workspace root
+
+[build]
+# Use obj/ folder for intermediate build artifacts
+target-dir = "obj"

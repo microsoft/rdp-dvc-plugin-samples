@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Project Configuration -->
+  <PropertyGroup>
+    <!-- Executable application -->
+    <OutputType>Exe</OutputType>
+    
+    <!-- Custom executable name to distinguish from C++ variant -->
+    <AssemblyName>rdp-plugin-client-localserver-csharp</AssemblyName>
+    <NoWarn>CA1416</NoWarn>
+    <!-- Target .NET 8.0 on Windows (required for COM and registry access) -->
+    <TargetFramework>net8.0</TargetFramework>
+    
+    <!-- Enable nullable reference types for better null safety -->
+    <Nullable>enable</Nullable>
+    
+    <!-- Support multiple platforms: x86, x64, and ARM64 -->
+    <Platforms>x86;x64;ARM64</Platforms>
+    
+    <!-- Allow unsafe code blocks (required for COM interop source generators) -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <!-- Project Dependencies -->
+  <ItemGroup>
+    <!-- Reference to common DVC plugin base classes and COM registration helpers -->
+    <ProjectReference Include="..\rdp-plugin-client-common\rdp-plugin-client-common.csproj" />
+    
+    <!-- Reference to protobuf message handling for ping protocol -->
+    <ProjectReference Include="..\rdp-plugin-protocol\rdp-plugin-protocol.csproj" />
+  </ItemGroup>
+
+</Project>

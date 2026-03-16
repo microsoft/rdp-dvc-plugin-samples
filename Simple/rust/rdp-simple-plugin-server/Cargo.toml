@@ -1,0 +1,17 @@
+[package]
+name = "rdp-simple-plugin-server"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "Simple RDP DVC Plugin - Server Application"
+
+[dependencies]
+rdp-simple-plugin-protocol = { path = "../rdp-simple-plugin-protocol" }
+windows = { workspace = true }
+byteorder = { workspace = true }
+ctrlc = { workspace = true }
+
+[[bin]]
+name = "rdp-simple-plugin-server-rust"
+path = "src/main.rs"

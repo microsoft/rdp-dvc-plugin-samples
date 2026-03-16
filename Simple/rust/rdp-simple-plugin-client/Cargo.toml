@@ -1,0 +1,28 @@
+[package]
+name = "rdp-simple-plugin-client"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "Simple RDP DVC Plugin - Client (LocalServer COM component)"
+
+[dependencies]
+windows = { workspace = true, features = [
+    "Win32_Foundation",
+    "Win32_System_Com",
+    "Win32_System_Ole",
+    "Win32_System_Registry",
+    "Win32_System_RemoteDesktop",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Threading",
+    "Win32_System_Console",
+    "Win32_UI_WindowsAndMessaging",
+    "implement",
+] }
+windows-core.workspace = true
+ctrlc.workspace = true
+rdp-simple-plugin-protocol = { path = "../rdp-simple-plugin-protocol" }
+
+[[bin]]
+name = "rdp-simple-plugin-client-rust"
+path = "src/main.rs"

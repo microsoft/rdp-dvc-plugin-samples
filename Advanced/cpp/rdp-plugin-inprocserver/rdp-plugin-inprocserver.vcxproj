@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+
+  <!--
+    MSBuild / VCXPROJ basics:
+      - VC++ project schema: https://learn.microsoft.com/visualstudio/msbuild/vcxproj-file-structure
+      - Conditions:          https://learn.microsoft.com/visualstudio/msbuild/msbuild-conditions
+      - ItemDefinitionGroup: https://learn.microsoft.com/visualstudio/msbuild/msbuild-itemdefinitiongroup-element
+      - Property sheets:     https://learn.microsoft.com/cpp/build/project-property-inheritance
+  -->
+
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32"><Configuration>Debug</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32"><Configuration>Release</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64"><Configuration>Debug</Configuration><Platform>x64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64"><Configuration>Release</Configuration><Platform>x64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|ARM64"><Configuration>Debug</Configuration><Platform>ARM64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|ARM64"><Configuration>Release</Configuration><Platform>ARM64</Platform></ProjectConfiguration>
+  </ItemGroup>
+
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{A1B2C3D4-E5F6-4A5B-8C9D-0E1F2A3B4C5D}</ProjectGuid>
+    <RootNamespace>rdp-plugin-inprocserver</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+
+  <!-- Common project type/toolset. No need to repeat per config/platform if identical. -->
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+
+  <!-- Debug/Release toggles -->
+  <PropertyGroup Condition="'$(Configuration)'=='Debug'" Label="Configuration">
+    <UseDebugLibraries>true</UseDebugLibraries>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)'=='Release'" Label="Configuration">
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+  </PropertyGroup>
+
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="Shared" />
+
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props"
+            Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')"
+            Label="LocalAppDataPlatform" />
+  </ImportGroup>
+
+  <PropertyGroup Label="UserMacros" />
+
+  <!-- Output layout -->
+  <PropertyGroup>
+    <OutDir>$(SolutionDir)bin\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)obj\$(MSBuildProjectName)\$(Platform)\$(Configuration)\</IntDir>
+    <TargetName>rdp-plugin-inprocserver-cpp</TargetName>
+
+    <RdpCommonDirectory>$(SolutionDir)rdp-plugin-common</RdpCommonDirectory>
+    <RdpProtocolDirectory>$(SolutionDir)rdp-plugin-protocol</RdpProtocolDirectory>
+  </PropertyGroup>
+
+  <!-- Per-platform convenience macros -->
+  <PropertyGroup Condition="'$(Platform)'=='Win32'">
+    <ProtoTriplet>x86-windows-static</ProtoTriplet>
+    <BinPlatform>Win32</BinPlatform>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Platform)'=='x64'">
+    <ProtoTriplet>x64-windows-static</ProtoTriplet>
+    <BinPlatform>x64</BinPlatform>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Platform)'=='ARM64'">
+    <ProtoTriplet>arm64-windows-static</ProtoTriplet>
+    <BinPlatform>arm64</BinPlatform>
+  </PropertyGroup>
+
+  <Import Project="..\protobuf.props" />
+
+  <!--
+    Compiler/linker defaults.
+    MSVC options reference:
+      - /W4:      https://learn.microsoft.com/cpp/build/reference/compiler-option-warning-level
+      - /WX:      https://learn.microsoft.com/cpp/build/reference/wx-treat-linker-warnings-as-errors
+      - /sdl:     https://learn.microsoft.com/cpp/build/reference/sdl-enable-additional-security-checks
+      - /permissive- (ConformanceMode): https://learn.microsoft.com/cpp/build/reference/permissive-standards-conformance
+      - PCH:      https://learn.microsoft.com/cpp/build/creating-precompiled-header-files
+      - /MT,/MTd: https://learn.microsoft.com/cpp/build/reference/md-mt-ld-use-run-time-library
+  -->
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <WarningLevel>Level4</WarningLevel>
+      <TreatWarningAsError>true</TreatWarningAsError>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+
+      <AdditionalIncludeDirectories>
+        $(RdpCommonDirectory);
+        $(RdpProtocolDirectory);
+        %(AdditionalIncludeDirectories)
+      </AdditionalIncludeDirectories>
+    </ClCompile>
+
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableUAC>false</EnableUAC>
+
+      <!-- Export list -->
+      <ModuleDefinitionFile>rdp-plugin-inprocserver.def</ModuleDefinitionFile>
+
+      <!-- Common system libs -->
+      <AdditionalDependencies>
+        ole32.lib;
+        oleaut32.lib;
+        uuid.lib;
+        windowsapp.lib;
+        %(AdditionalDependencies)
+      </AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+
+  <!-- Debug vs Release deltas -->
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Debug'">
+    <ClCompile>
+      
+      <PreprocessorDefinitions>
+        _DEBUG;
+        DLL_EXPORTS;
+        _WINDOWS;
+        _USRDLL;
+        %(PreprocessorDefinitions)
+      </PreprocessorDefinitions>
+
+      <!-- Warnings you’ve chosen to silence -->
+      <DisableSpecificWarnings>
+        4251;4100;4267;4189;4244;%(DisableSpecificWarnings)
+      </DisableSpecificWarnings>
+    </ClCompile>
+  </ItemDefinitionGroup>
+
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Release'">
+    <ClCompile>
+      
+      <PreprocessorDefinitions>
+        NDEBUG;
+        DLL_EXPORTS;
+        _WINDOWS;
+        _USRDLL;
+        %(PreprocessorDefinitions)
+      </PreprocessorDefinitions>
+
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+
+      <DisableSpecificWarnings>
+        4251;4100;4267;4189;4244;%(DisableSpecificWarnings)
+      </DisableSpecificWarnings>
+    </ClCompile>
+
+    <Link>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <LinkTimeCodeGeneration>UseLinkTimeCodeGeneration</LinkTimeCodeGeneration>
+    </Link>
+  </ItemDefinitionGroup>
+
+  <!-- Platform-only delta: define WIN32 macro for Win32 builds (x86). -->
+  <ItemDefinitionGroup Condition="'$(Platform)'=='Win32'">
+    <ClCompile>
+      <PreprocessorDefinitions>WIN32;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\rdp-plugin-common\rdp-plugin-common.vcxproj">
+      <Project>{D4E5F6A7-B8C9-4012-DEFA-456789012BCD}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\rdp-plugin-protocol\rdp-plugin-protocol.vcxproj">
+      <Project>{F7A8B9C0-D1E2-4F35-A6B7-C8D9E0F1A2B3}</Project>
+    </ProjectReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ClCompile Include="DllMain.cpp" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ClInclude Include="..\rdp-plugin-common\RdpPlugin.h" />
+    <ClInclude Include="..\rdp-plugin-common\ComClassFactory.h" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="rdp-plugin-inprocserver.def" />
+  </ItemGroup>
+
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets" />
+
+</Project>

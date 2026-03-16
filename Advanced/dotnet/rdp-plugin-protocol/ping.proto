@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+package rdp.plugin.protocol;
+
+// Ping message for DVC communication
+// Replaces the previous PingPacket structure with protobuf serialization
+message PingMessage {
+    // Sequence number for tracking packets
+    uint32 sequence_number = 1;
+
+    // UTC timestamp in ticks when the packet was created  
+    int64 utc_ticks = 2;
+
+    // Payload data (can be large to test fragmentation)
+    bytes payload = 3;
+
+    // Render hint ID from WTSSetRenderHint
+    uint64 render_hint_id = 4;
+
+    // Render hint type (0 = WTS_RENDER_HINT_CLEAR, 1 = WTS_RENDER_HINT_VIDEO, 2 = WTS_RENDER_HINT_MAPPEDWINDOW)
+    uint32 render_hint_type = 5;
+}
+
+// Simple frame header for length-prefixed messages
+// Format: [uint32 length][protobuf_data]
+// This provides simple framing over the protobuf data
+message FrameHeader {
+    uint32 data_length = 1;
+}

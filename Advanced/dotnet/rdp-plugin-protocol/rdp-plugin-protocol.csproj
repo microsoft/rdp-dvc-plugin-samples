@@ -1,0 +1,65 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    SDK-style project properties reference:
+    https://learn.microsoft.com/en-us/dotnet/core/project-sdk/msbuild-props
+
+    Common MSBuild properties (OutputPath/BaseOutputPath/etc):
+    https://learn.microsoft.com/en-us/visualstudio/msbuild/common-msbuild-project-properties
+  -->
+  <PropertyGroup>
+    <!-- Target framework moniker (TFM) for .NET 8 -->
+    <TargetFramework>net8.0</TargetFramework>
+    <!--
+      Platform list used by Visual Studio Configuration Manager and msbuild /p:Platform=...
+      VS targeting platforms overview:
+      https://learn.microsoft.com/en-us/visualstudio/ide/how-to-configure-projects-to-target-platforms
+    
+    -->
+    <Platforms>x86;x64;ARM64</Platforms>
+    <!-- Enable nullable reference types (C# 8+) so you get compile-time nullability analysis -->
+ <AssemblyName>rdp-plugin-protocol-csharp</AssemblyName>
+    <Nullable>enable</Nullable>
+    <!-- Implicit global using directives for common namespaces -->
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!--
+      Needed if you use stackalloc / pointers / Span interop in hot paths.
+      This is commonly useful for low-allocation framing/parsing helpers.
+    -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+
+  </PropertyGroup>
+
+
+  <ItemGroup>
+    <!--
+      Protobuf item integration:
+      - GrpcServices="None" means: generate message types only (no gRPC service stubs).
+      gRPC tooling docs (ASP.NET Core):
+      https://learn.microsoft.com/en-us/aspnet/core/grpc/basics
+    -->
+    <Protobuf Include="ping.proto" GrpcServices="None" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Runtime library for protobuf message types -->
+    <PackageReference Include="Google.Protobuf" Version="3.33.2" />
+
+    <!--
+      Build-time codegen (protoc + plugins). Not required at runtime.
+      NuGet package page:
+      https://www.nuget.org/packages/Grpc.Tools
+
+      Build integration details:
+      https://github.com/grpc/grpc/blob/master/src/csharp/BUILD-INTEGRATION.md
+    -->
+    <PackageReference Include="Grpc.Tools" Version="2.76.0">
+      <!-- Ensure tooling assets are available to the build (and analyzers), but not exposed as
+      runtime deps -->
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+
+      <!-- "all" keeps this package private (won’t flow transitively to consumers of your library) -->
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+  </ItemGroup>
+
+</Project>

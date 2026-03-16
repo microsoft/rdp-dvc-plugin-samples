@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Platforms>x64;ARM64</Platforms>
+    <!-- Build a native DLL with exports -->
+    <RuntimeIdentifier Condition="'$(Platform)' == 'x64'">win-x64</RuntimeIdentifier>
+    <RuntimeIdentifier Condition="'$(Platform)' == 'ARM64'">win-arm64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishAot>true</PublishAot>
+    <NativeLib>Shared</NativeLib>
+
+    <!-- Produces a native-loadable DLL -->
+    <OutputType>Library</OutputType>
+    <!-- Needed for UnmanagedCallersOnly -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <AssemblyName>rdp-plugin-client-loadlibrary-csharp</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Reference to common DVC plugin base classes and COM registration helpers -->
+    <ProjectReference
+      Include="..\rdp-plugin-client-inprocserver\rdp-plugin-client-inprocserver.csproj" />
+  </ItemGroup>
+
+  <!-- Copy Native AOT published binaries to the main output directory -->
+  <Target Name="CopyPublishOutputToOutputDir" AfterTargets="Publish">
+    <PropertyGroup>
+      <PublishOutputDir>$(PublishDir)</PublishOutputDir>
+      <MainOutputDir>$(OutputPath)</MainOutputDir>
+    </PropertyGroup>
+    <ItemGroup>
+      <PublishedFiles Include="$(PublishOutputDir)**\*.*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(PublishedFiles)" 
+          DestinationFolder="$(MainOutputDir)%(RecursiveDir)" 
+          SkipUnchangedFiles="true" />
+    <Message Importance="High" Text="Copied Native AOT binaries from $(PublishOutputDir) to $(MainOutputDir)" />
+  </Target>
+
+</Project>
